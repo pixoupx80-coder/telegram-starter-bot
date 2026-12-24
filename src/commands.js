@@ -1,9 +1,10 @@
 // Your bot's behaviour. Add commands here; grammY's docs (grammy.dev) cover
 // keyboards, sessions, files, inline queries and everything else.
-
+import { registerManagement } from "./management.js";
 import { InlineKeyboard } from "grammy"
 
 export function registerCommands(bot) {
+  registerManagement(bot);
   bot.command("start", (ctx) =>
     ctx.reply(`Hi ${ctx.from?.first_name ?? "there"}. I am alive and hosted on FadeHost. Send /help to see what I can do.`, {
       reply_markup: new InlineKeyboard().text("Ping me", "ping"),
